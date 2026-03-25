@@ -45,4 +45,10 @@ Install BD `mysql2`
 in bash
 ```
 npm install mysql2
+```
+
+Padronização nome branch 
+in bash with github
+```
+Sempre que tiver "Create/[ação]" é referente a criação de algo novo
 ``` 

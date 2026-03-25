@@ -1,0 +1,11 @@
+@host = http://localhost
+@port = 3500
+@endpoint = users
+
+@url = {{host}}:{{port}}/{{endpoint}} 
+
+
+###
+GET {{url}}
+
+###
