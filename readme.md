@@ -1,54 +1,53 @@
-Projeto Back end em node.js
+# API de Usuários com Express e MySQL
 
-criou readme.md
+API REST desenvolvida como projeto acadêmico na Fatec para consultar usuários em um banco MySQL. O código separa a rota, o controller e o model, mostrando o caminho de uma requisição HTTP até a consulta ao banco.
 
-start controle de versão via git
+## Tecnologias
 
-in bash
-```
-git init
-``` 
+Node.js, Express, JavaScript com módulos ES e MySQL (`mysql2`).
 
-Se a branch master foi iniciada, trocar para:
-in bash
-```
-git checkout -b main
-```
+## Rotas
 
-Para subir os primeiros arquivos
-in bash
-```
-git commit -m "Primeiro commit"
-```
+| Método | Rota | O que retorna |
+| --- | --- | --- |
+| `GET` | `/test` | Confirma que o servidor está respondendo. |
+| `GET` | `/users` | Lista `id` e `username` dos usuários cadastrados. |
 
-Para verificar alterações pendentes
-in bash
-```
-git status
-```
+## Como executar
 
-Padrão de importação
-in package.json {"type": "module"}
-```
-"module"
+É necessário ter Node.js e MySQL instalados. Crie o banco e uma tabela de exemplo no MySQL:
+
+```sql
+CREATE DATABASE api_database;
+USE api_database;
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(100) NOT NULL
+);
+
+INSERT INTO users (username) VALUES ('usuario_exemplo');
 ```
 
-Start Project
-in bash
-```
+Confira os dados de conexão em `backend/src/databases/mysqlDb.js` para o seu MySQL local. Depois, na raiz do repositório:
+
+```bash
+npm install
 npm run dev
 ```
 
-BD project : "mysql"
+Teste em `http://localhost:3500/test` e `http://localhost:3500/users`. Há também uma requisição de exemplo em `backend/src/tests/usersTest.http` para usar com a extensão REST Client do VS Code.
 
-Install BD `mysql2`
-in bash
-```
-npm install mysql2
+## Organização do projeto
+
+```text
+backend/src/
+├── server.js                 # Servidor Express
+├── view/usersRoutes.js       # Rota GET /users
+├── controller/usersController.js
+├── model/usersModel.js       # Consulta SQL
+├── databases/mysqlDb.js     # Conexão MySQL
+└── tests/usersTest.http      # Exemplo de requisição
 ```
 
-Padronização nome branch 
-in bash with github
-```
-Sempre que tiver "Create/[ação]" é referente a criação de algo novo
-``` 
+Este é um projeto de estudo com uma rota de leitura. Ele ainda não implementa cadastro, edição, exclusão ou autenticação de usuários.

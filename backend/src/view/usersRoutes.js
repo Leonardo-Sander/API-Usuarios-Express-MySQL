@@ -1,5 +1,5 @@
 import {Router} from "express";
-import Get  from "../controller/usersController"
+import Get from "../controller/usersController.js";
 
 const endPoint = "/users"
 
